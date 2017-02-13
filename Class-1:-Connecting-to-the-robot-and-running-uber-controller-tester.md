@@ -3,7 +3,16 @@
 1. safety video (http://www.youtube.com/watch?v=9OQK_h6ZB6Q)
 2. rules and procedures (http://projects.csail.mit.edu/pr2/wiki/index.php?title=Rules_and_Procedures)
 3. using the demo account
-4. run uber controller tester:  `rosrun lis_pr2_pkg uber_controller_tester.py `
+4. run uber controller tester
+5. look at uber_controller_tester.py
+
+Steps for running uber controller tester:
+
+ssh onto robot and start robot launch:
+`robot claim`
+`robot start`
+
+`rosrun lis_pr2_pkg uber_controller_tester.py `
  
 
 next class: robot visualization, using the kinect, and teleop
