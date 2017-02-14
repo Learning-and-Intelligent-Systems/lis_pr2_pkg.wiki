@@ -15,4 +15,7 @@ ssh onto robot and start robot launch:
 `rosrun lis_pr2_pkg uber_controller_tester.py `
  
 
+### Assignment: write scripts/dance_[yourname].py to create a new robot dance.  Push you file to github by Sunday night.  Next week we will run through all dances!
+
+
 next class: robot visualization, using the kinect, and teleop
