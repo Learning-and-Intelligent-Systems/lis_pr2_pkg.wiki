@@ -12,6 +12,9 @@
 
 --------
 
+### PR2 Dashboard
+`rosrun rqt_pr2_dashboard rqt_pr2_dashboard`
+
 ### How to use RVIZ
 
 `rviz` on ariadne computer should load default rviz profile
@@ -50,5 +53,7 @@ this will save video in lis_pr2_pkg/test.avi .  You can specify a specific outpu
 
 
 
+------------------------
 
+### Next Class: Custom python program using uber controller
  
