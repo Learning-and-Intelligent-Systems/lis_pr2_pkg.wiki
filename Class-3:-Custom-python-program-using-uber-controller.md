@@ -55,28 +55,34 @@ In a new python file:
 
    The class and subscriber for this demo:
 
-   `class Accel():
+   ```python
+   class Accel():
       def __init__(self):
           self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'`
+   ```
 
    In callback put code that you want to run whenever a message is published to your topic. 
-   `For this demo:`
-    `'def cb (self, data):`
-        `self.sub.unregister()`
-        `#pdb.set_trace()`
-        `points = []`
-        `for sample in data.samples:`
-            `pt = sample.x, sample.y, sample.z`
-            `points.append(pt)`
 
-        `print points`
-        `raw_input("next")`
-        `self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)`
+   For this demo:
 
+    ```python
+    def cb (self, data):
+        self.sub.unregister()
+        #pdb.set_trace()
+        points = []
+        for sample in data.samples:
+            pt = sample.x, sample.y, sample.z
+            points.append(pt)
+
+        print points
+        raw_input("next")
+        self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)
+   ```
 5. Start the node
-   `ac = Accel()`
-   `rospy.spin()`
-
+   ```python
+   ac = Accel()
+   rospy.spin()
+   ```
 ** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
 
 Debugging:
