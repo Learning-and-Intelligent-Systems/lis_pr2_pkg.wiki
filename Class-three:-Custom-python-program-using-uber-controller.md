@@ -42,22 +42,18 @@ For this demo check the current values being output by the left gripper accelero
 In a new python file:
 1. import rospy 
 2. import the relevant message type
-
    To get the relevant message type run 'rostopic info topic_name' 
-
    For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
+   rospy.init_node("node_name")
 
-3. rospy.init_node("node_name")
-
-4. Make a class with a subscriber member and a callback method
-
-4.1. The class and subscriber for this demo:
+3. Make a class with a subscriber member and a callback method
+   The class and subscriber for this demo:
   'class Accel():
       def __init__(self):
           self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'
 
-4.2. In callback put code that you want to run whenever a message is published to your topic. 
-  For this demo:
+   In callback put code that you want to run whenever a message is published to your topic. 
+   For this demo:
     'def cb (self, data):
         self.sub.unregister()
         #pdb.set_trace()
@@ -71,8 +67,8 @@ In a new python file:
         self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'
 
 5. Start the node
-'ac = Accel()
-rospy.spin()'
+   'ac = Accel()
+   rospy.spin()'
 
 ** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
 
