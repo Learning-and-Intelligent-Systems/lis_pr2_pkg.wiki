@@ -31,33 +31,56 @@ The lis_pr2_pkg has an interface for using the gripper_sensor_action package.  W
 
 ### Echo.py -- look at and explain
 ### Guided tutorial -- rospy subscriber for `/accelerometer/l_gripper_motor`
-# someone needs to document this while I run the tutorial
 
-Sanity check: Look at the current values being output by the left gripper accelerometer topic
+See lis_pr2_pkg/scripts/acceldemo.py for an example of using information from a topic in a python node
+
+Sanity check: Look at the topic you want to use to make sure the values makes sense.
+
+For this demo check the current values being output by the left gripper accelerometer topic by running
 `rostopic echo /accelerometer/l_gripper_motor`
 
-See acceldemo.py for example of using information from a topic in code
+In a new python file:
+1. import rospy 
+2. import the relevant message type
 
-1. Import rospy and the relevant message type
+  1a. To get the relevant message type run 'rostopic info topic_name' 
 
-1a. To subscriber to messages on the accelerometer/l_gripper_motor topic you need to know the type of message being published to theat topic. Run the following to find the type:
+  For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
 
-rostopic info accelerometer/l_gripper_motor
-
-For this example the type is Accelerometer___
-
-2. rospy.init_node("")
+2. rospy.init_node("node_name")
 
 3. Make a class with a subscriber member and a callback method
 
-3a. rospy.Subscriber()
+  3a. The class and subscriber for this demo:
+  'class Accel():
+      def __init__(self):
+          self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'
 
-3b. In callback put code that you want to run whenever a message is published to your topic
+  3b. In callback put code that you want to run whenever a message is published to your topic. 
+  For this demo:
+    'def cb (self, data):
+        self.sub.unregister()
+        #pdb.set_trace()
+        points = []
+        for sample in data.samples:
+            pt = sample.x, sample.y, sample.z
+            points.append(pt)
+
+        print points
+        raw_input("next")
+        self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'
+
+4. Start the node
+'ac = Accel()
+rospy.spin()'
 
 ** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
 
 Debugging:
 
+1. import pdb
+2. by putting 'self.sub.unregister()'in the first line of the callback, the callback will only run once for the first message published on the topic
+3. pdb.set_trace() to start the python debugger
 
 Suggested programs:
 * robot starts with arm in front, if you bump the wrist it moves the arm to a new position
