@@ -8,12 +8,24 @@
 
 Steps for running uber controller tester:
 
-ssh onto robot and start robot launch:
-`robot claim`
-`robot start`
+1. start E-stop
 
-`rosrun lis_pr2_pkg uber_controller_tester.py `
+2. ssh onto robot and start robot launch:
+
+   ```
+   robot claim
+   robot start
+   rosrun lis_pr2_pkg uber_controller_tester.py 
+   ```
  
+3. To end your session with the robot:
+
+   ```
+   robot stop
+   robot release
+   ```
+
+4. Stop the E-stop
 
 ### Assignment: Make the robot dance
  write `scripts/dance_[yourname].py` to create a new robot dance.  
