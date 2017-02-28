@@ -39,7 +39,8 @@ Sanity check: Look at the topic you want to use to make sure the values makes se
 For this demo check the current values being output by the left gripper accelerometer topic by running
 `rostopic echo /accelerometer/l_gripper_motor`
 
-In a new python file
+In a new python file:
+
 1. import rospy 
 
 ** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
