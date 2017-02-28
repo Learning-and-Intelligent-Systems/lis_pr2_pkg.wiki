@@ -8,14 +8,19 @@ Did people accomplish these tasks?  Why or why not?
 --------
 
 Class three: Custom python program using uber controller
+* assignment
+* sensors
+* echo.py
+* guided tutorial for making a rospy subscriber
 
 Last week you used open-loop control to program the robot.  The robot implemented actions based on a predetermined program.  
 
 This week you are going to create a reactive controller:
 __ based on some sensory input, the robot should take some action __
 
+The lis_pr2_pkg has an interface for using the gripper_sensor_action package.  Write a program using the interface or try to make your own using a rospy subscriber.
 
-# Available Sensors
+### Available Sensors
 * kinect point cloud 
 * any camera stream
 * gripper_sensor action package
@@ -24,11 +29,9 @@ __ based on some sensory input, the robot should take some action __
 * raw accelerometer data
 * raw force pad data
 
-The lis_pr2_pkg has an interface for using the gripper_sensor_action package.  Write a program using the interface or try to make your own using a rospy subscriber.
-
 ### Echo.py -- look at and explain
 ### Guided tutorial -- rospy subscriber for `/accelerometer/l_gripper_motor`
-
+# someone needs to document this while I run the tutorial
 
 Suggested programs:
 * robot starts with arm in front, if you bump the wrist it moves the arm to a new position
