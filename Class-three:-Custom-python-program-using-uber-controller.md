@@ -33,6 +33,32 @@ The lis_pr2_pkg has an interface for using the gripper_sensor_action package.  W
 ### Guided tutorial -- rospy subscriber for `/accelerometer/l_gripper_motor`
 # someone needs to document this while I run the tutorial
 
+Sanity check: Look at the current values being output by the left gripper accelerometer topic
+`rostopic echo /accelerometer/l_gripper_motor`
+
+See acceldemo.py for example of using information from a topic in code
+
+1. Import rospy and the relevant message type
+
+1a. To subscriber to messages on the accelerometer/l_gripper_motor topic you need to know the type of message being published to theat topic. Run the following to find the type:
+
+rostopic info accelerometer/l_gripper_motor
+
+For this example the type is Accelerometer___
+
+2. rospy.init_node("")
+
+3. Make a class with a subscriber member and a callback method
+
+3a. rospy.Subscriber()
+
+3b. In callback put code that you want to run whenever a message is published to your topic
+
+** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
+
+Debugging:
+
+
 Suggested programs:
 * robot starts with arm in front, if you bump the wrist it moves the arm to a new position
 * robot starts with hand open, once you place object in its hand it closes it (gently)
