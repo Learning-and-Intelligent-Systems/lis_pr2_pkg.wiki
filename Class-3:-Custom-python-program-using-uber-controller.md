@@ -41,7 +41,7 @@ For this demo check the current values being output by the left gripper accelero
 
 In a new python file:
 
-1. import rospy 
+1. `import rospy`
 
 2. import the relevant message type
 
@@ -49,7 +49,7 @@ In a new python file:
 
    For this demo: To subscribe to messages on the `accelerometer/l_gripper_motor` topic run `rostopic info accelerometer/l_gripper_motor` and see that the message type is AccelerometerState, therefore we add `from pr2_msgs.msg import AccelerometerState` to the file
    
-3. rospy.init_node("node_name")
+3. `rospy.init_node("node_name")`
 
 4. Make a class with a subscriber member and a callback method
 
@@ -79,17 +79,19 @@ In a new python file:
         self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)
    ```
 5. Start the node
+
    ```python
    ac = Accel()
    rospy.spin()
    ```
+
 ** See [ROS Tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber(python)) (only Section 2 is relevant) for more guidance on writing a subscriber node in ROS
 
 Debugging:
 
-1. import pdb
-2. by putting 'self.sub.unregister()'in the first line of the callback, the callback will only run once for the first message published on the topic
-3. pdb.set_trace() to start the python debugger
+1. `import pdb`
+2. by putting `self.sub.unregister()` in the first line of the callback, the callback will only run once for the first message published on the topic
+3. `pdb.set_trace()` to start the python debugger
 
 Suggested programs:
 * robot starts with arm in front, if you bump the wrist it moves the arm to a new position
