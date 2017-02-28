@@ -43,9 +43,9 @@ In a new python file:
 1. import rospy 
 2. import the relevant message type
 
-  To get the relevant message type run 'rostopic info topic_name' 
+   To get the relevant message type run 'rostopic info topic_name' 
 
-For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
+   For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
 
 3. rospy.init_node("node_name")
 
