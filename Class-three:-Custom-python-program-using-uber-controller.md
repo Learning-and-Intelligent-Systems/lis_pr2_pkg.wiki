@@ -43,20 +43,20 @@ In a new python file:
 1. import rospy 
 2. import the relevant message type
 
-  1a. To get the relevant message type run 'rostopic info topic_name' 
+1.1. To get the relevant message type run 'rostopic info topic_name' 
 
-  For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
+For this demo: To subscriber to messages on the accelerometer/l_gripper_motor run 'rostopic info accelerometer/l_gripper_motor' and see that the message type is AccelerometerState, therefore we add 'from pr2_msgs.msg import AccelerometerState as AS' to the file
 
 2. rospy.init_node("node_name")
 
 3. Make a class with a subscriber member and a callback method
 
-  3a. The class and subscriber for this demo:
+3.1. The class and subscriber for this demo:
   'class Accel():
       def __init__(self):
           self.sub= rospy.Subscriber("accelerometer/l_gripper_motor", AS, self.cb, queue_size=1)'
 
-  3b. In callback put code that you want to run whenever a message is published to your topic. 
+3.2. In callback put code that you want to run whenever a message is published to your topic. 
   For this demo:
     'def cb (self, data):
         self.sub.unregister()
