@@ -1,22 +1,12 @@
 ### Project title: Fast switching between Cartesian and Joint Control
 #### Project members: 
-#### Project mentors: Gustavo
+#### Project mentors: Gustavo, Michael
 Objective: Write a low level controller that combines 2 robot mechanism controllers: joint_trajectory_action and jtcartesian.
 Currently to switch between cartesian and joint control, we have to use pr2_controller_manager which takes a long time.  Integate the 2 controllers by creating a custom command message- this message will allow for both joint commands and cartesian commands, but it will have a variable for joint_control, cartesian_control, or freeze.  The freeze command should stop the arms in their current location regardless of Cartesian or joint command running.
 
-### Project title: Interactive Manipulation to Indigo
-#### Project members: 
-#### Project mentors: Ari
-Objective: port the interactive manipulation demo to indigo
-
-### Project title: RVIZ to Video Stream projection
-#### Project members: 
-#### Project mentors: Ari
-Objective: Project any RVIZ marker message to the head_mounted_kinect video stream
-
 ### Project title: Common parameterized tasks
 #### Project members: 
-#### Project mentors: Ari
+#### Project mentors: Ari, Zi
 Objective: Make some simple parameter common tasks for the robot 
 * placing
 * high five
@@ -27,15 +17,25 @@ Objective: Make some simple parameter common tasks for the robot
 #### Project members: Michael
 #### Project mentors: Ari, Zi
 
+### Project title: Stochastic Pushing
+#### Project members: Zi
+#### Project mentors: Ari
+
+### Project title: NLP Project
+#### Project members: Alex
+#### Project mentors: Ari
 
 -----------------------
 # Lists of Functions lis_pr2_pkg should have
 
-* cartesian controller
-* ik service
-* table detection
-* object detection
-* force torque integration
+| feature | project members | project mentor |
+|:--|:--|:--|
+| cartesian controller |  | Ari | 
+| ik service | Caelan | Ari |
+| table detection | Caelan, Rohan, Ferran | Ari |
+| object detection| Caelan, Rohan, Ferran | Ari |
+| force torque integration| | Gustavo|
+|RVIZ to Video Stream projection| Clement| Ari |
 
 
 
