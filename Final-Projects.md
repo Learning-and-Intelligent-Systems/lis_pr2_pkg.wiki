@@ -6,7 +6,7 @@ Currently to switch between cartesian and joint control, we have to use pr2_cont
 
 ### Project title: Common parameterized tasks
 #### Project members: 
-#### Project mentors: Ari, Zi
+#### Project mentors: Ari, Caris
 Objective: Make some simple parameter common tasks for the robot 
 * placing
 * high five
