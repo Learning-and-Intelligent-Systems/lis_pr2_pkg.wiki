@@ -5,7 +5,7 @@ Objective: Write a low level controller that combines 2 robot mechanism controll
 Currently to switch between cartesian and joint control, we have to use pr2_controller_manager which takes a long time.  Integate the 2 controllers by creating a custom command message- this message will allow for both joint commands and cartesian commands, but it will have a variable for joint_control, cartesian_control, or freeze.  The freeze command should stop the arms in their current location regardless of Cartesian or joint command running.
 
 
-### Project title: Pure Pursuit end effector control
+### Project title: Pure pursuit end effector trajectory tracking
 Project members: Ari
 Project mentors: Gustavo
 Implement an action interface for the low level jacobian transpose cartesian controller using pure pursuit for smooth 
