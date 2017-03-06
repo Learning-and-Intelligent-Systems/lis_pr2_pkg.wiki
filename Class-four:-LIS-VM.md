@@ -1,5 +1,8 @@
 **Download our LIS VM from dropbox before class on Tuesday**
 
+[link to vm](https://www.dropbox.com/sh/tel81j7gji68rwk/AAD3hriCR16-uPxTYBB8ibrba?dl=0)
+
+
 The VM has ros installed and all networking preconfigured to use our robot.
 
 * username: lis_user
