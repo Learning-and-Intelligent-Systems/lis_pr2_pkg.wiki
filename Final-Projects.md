@@ -29,10 +29,10 @@ trajectory tracking.
 * Project members: Michael
 * Project mentors: Ari, Zi
 
-### Project title: Stochastic Pushing
+### Project title: Active learning for pushing with tools
 * Project members: Zi
 * Project mentors: Ari
-
+* Objective: We analyze the contact force/location/area when pushing objects and train an inverse transition model which predicts the necessary force and contact location pairs (in the form of stochastic samples) given the current robot/object state and goal state with data actively selected by self-supervision. Based on the prediction, we infer the necessary tools to use to achieve the sampled force and contact location while maintaining safety for the robot (e.g. no collision of the gripper with table surface). With the separation of inferring pushing details and inferring the ability of the tools, we achieve the generalization over a variety of tools.
 ### Project title: NLP Project
 * Project members: Alex
 * Project mentors: Ari
