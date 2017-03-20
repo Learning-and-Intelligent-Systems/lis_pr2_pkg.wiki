@@ -39,4 +39,4 @@ For more details view: http://wiki.ros.org/actionlib
 * looking ahead: arm commands are sent with joint trajectory goals
 
 
-#### Homework Assignment: Start final projects
+#### Homework Assignment: Wrap reactive controller into a simple action client interface
