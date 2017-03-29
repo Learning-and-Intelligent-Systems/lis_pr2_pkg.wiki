@@ -37,6 +37,10 @@ trajectory tracking.
 * Project members: Alex
 * Project mentors: Ari
 
+### Project title: Collision-Free Navigation
+* Project members: Caelan
+* Objective: Base navigation controller that avoids collisions using octomap.
+
 -----------------------
 # Lists of Functions lis_pr2_pkg should have
 
